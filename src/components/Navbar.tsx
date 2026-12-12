@@ -1,0 +1,261 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import { PROFILE } from "@/data/portfolio";
+
+const NAV_LINKS = [
+  { id: "work", label: "Work", href: "#work" },
+  { id: "about", label: "About", href: "#about" },
+  { id: "testimonials", label: "Testimonials", href: "#testimonials" },
+  { id: "contact", label: "Contact", href: "#contact" },
+] as const;
+
+type SectionId = (typeof NAV_LINKS)[number]["id"] | "";
+
+export function Navbar() {
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState<SectionId>("");
+  const [isScrolledDown, setIsScrolledDown] = useState(false);
+  const [scrollProgress, setScrollProgress] = useState(0);
+  const clickLockUntil = useRef<number>(0);
+
+  useEffect(() => {
+    const updateActiveOnScroll = () => {
+      const scrollY = window.scrollY;
+      const viewportHeight = window.innerHeight;
+      const docHeight = document.documentElement.scrollHeight;
+      const maxScroll = Math.max(1, docHeight - viewportHeight);
+
+      const scrolledDown = scrollY > 100;
+      setIsScrolledDown(scrolledDown);
+      if (scrolledDown) {
+        setMobileOpen(false);
+      }
+      setScrollProgress(Math.min(1, Math.max(0, scrollY / maxScroll)));
+
+      if (Date.now() < clickLockUntil.current) return;
+
+      // If at the very bottom of the page, highlight Contact
+      if (scrollY + viewportHeight >= docHeight - 60) {
+        setActiveSection("contact");
+        return;
+      }
+
+      // Trigger line ~32% down from the top of the viewport (below sticky navbar)
+      const probeY = scrollY + Math.max(140, viewportHeight * 0.32);
+
+      let current: SectionId = "";
+      for (const link of NAV_LINKS) {
+        const el = document.getElementById(link.id);
+        if (!el) continue;
+        const top = el.offsetTop;
+        if (probeY >= top) {
+          current = link.id;
+        }
+      }
+
+      setActiveSection(current);
+    };
+
+    updateActiveOnScroll();
+    window.addEventListener("scroll", updateActiveOnScroll, { passive: true });
+    window.addEventListener("resize", updateActiveOnScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", updateActiveOnScroll);
+      window.removeEventListener("resize", updateActiveOnScroll);
+    };
+  }, []);
+
+  function handleNavClick(id: SectionId) {
+    setActiveSection(id);
+    clickLockUntil.current = Date.now() + 750;
+    setMobileOpen(false);
+  }
+
+  function handleScrollToTop() {
+    setActiveSection("");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  const ringRadius = 21;
+  const ringCircumference = 2 * Math.PI * ringRadius;
+  const ringOffset = ringCircumference * (1 - scrollProgress);
+
+  return (
+    <>
+      <header
+        aria-hidden={isScrolledDown}
+        className={`sticky top-0 z-40 bg-white/95 border-b border-[#e8e6e3] transition-all duration-300 ease-out will-change-transform ${
+          isScrolledDown
+            ? "-translate-y-full opacity-0 pointer-events-none"
+            : "translate-y-0 opacity-100"
+        }`}
+      >
+      <div className="max-w-[1220px] mx-auto px-6 sm:px-12 h-20 flex items-center justify-between gap-6">
+        <a
+          href="#top"
+          onClick={() => handleNavClick("")}
+          className="flex items-baseline gap-0.5 text-lg tracking-tight text-[#0e0e0e]"
+        >
+          <span className="font-serif text-3xl font-normal leading-none">
+            {PROFILE.shortName}
+          </span>
+          <span className="text-[#ed403b] font-serif text-3xl leading-none">
+            .
+          </span>
+        </a>
+
+        <nav
+          aria-label="Primary"
+          className="hidden md:flex items-center gap-10 text-xs uppercase tracking-[0.16em] font-medium text-[#525252]"
+        >
+          {NAV_LINKS.map((item) => {
+            const isActive = activeSection === item.id;
+            return (
+              <a
+                key={item.href}
+                href={item.href}
+                onClick={() => handleNavClick(item.id)}
+                aria-current={isActive ? "location" : undefined}
+                className={`link-editorial py-1 transition-colors ${
+                  isActive
+                    ? "is-active text-[#0e0e0e] font-semibold"
+                    : "hover:text-[#0e0e0e]"
+                }`}
+              >
+                {item.label}
+              </a>
+            );
+          })}
+        </nav>
+
+        <div className="flex items-center gap-3">
+          <a
+            href={PROFILE.cvUrl}
+            download={PROFILE.cvFilename}
+            className="px-5 py-2.5 rounded-full bg-[#0e0e0e] text-white text-xs tracking-[0.1em] uppercase font-medium hover:bg-[#ed403b] transition-colors"
+          >
+            Resume ↓
+          </a>
+
+          <button
+            type="button"
+            onClick={() => setMobileOpen((prev) => !prev)}
+            aria-label="Toggle navigation menu"
+            aria-expanded={mobileOpen}
+            className="md:hidden w-10 h-10 rounded-full border border-[#e8e6e3] flex items-center justify-center text-[#0e0e0e] hover:border-[#ed403b] hover:text-[#ed403b] transition-colors"
+          >
+            {mobileOpen ? (
+              <svg
+                className="w-4 h-4"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.8"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  d="M6 18L18 6M6 6l12 12"
+                />
+              </svg>
+            ) : (
+              <svg
+                className="w-4 h-4"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.8"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  d="M4 7h16M4 12h16M4 17h16"
+                />
+              </svg>
+            )}
+          </button>
+        </div>
+      </div>
+
+      {/* Mobile Dropdown */}
+      {mobileOpen && (
+        <div className="md:hidden border-t border-[#e8e6e3] bg-white px-6 py-6 space-y-4">
+          {NAV_LINKS.map((item) => {
+            const isActive = activeSection === item.id;
+            return (
+              <a
+                key={item.href}
+                href={item.href}
+                onClick={() => handleNavClick(item.id)}
+                className={`inline-block text-sm uppercase tracking-[0.16em] transition-colors ${
+                  isActive
+                    ? "text-[#ed403b] font-semibold border-b-2 border-[#ed403b] pb-1"
+                    : "font-medium text-[#2b2b2b] hover:text-[#ed403b]"
+                }`}
+              >
+                {item.label}
+              </a>
+            );
+          })}
+        </div>
+      )}
+      </header>
+
+      {/* Floating Scroll-to-Top Button (appears when scrolled down) */}
+      <button
+        type="button"
+        onClick={handleScrollToTop}
+        aria-label="Scroll back to top"
+        tabIndex={isScrolledDown ? 0 : -1}
+        className={`group fixed bottom-6 right-6 sm:bottom-8 sm:right-8 z-50 w-12 h-12 rounded-full bg-[#161616] text-white shadow-[0_12px_28px_rgba(0,0,0,0.2)] flex items-center justify-center cursor-pointer hover:bg-[#ed403b] hover:-translate-y-1 hover:shadow-[0_16px_32px_rgba(237,64,59,0.3)] transition-all duration-300 ease-out ${
+          isScrolledDown
+            ? "opacity-100 translate-y-0 pointer-events-auto"
+            : "opacity-0 translate-y-4 pointer-events-none"
+        }`}
+      >
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 48 48"
+          className="absolute inset-0 w-full h-full -rotate-90 pointer-events-none"
+        >
+          <circle
+            cx="24"
+            cy="24"
+            r={ringRadius}
+            fill="none"
+            stroke="rgba(255,255,255,0.14)"
+            strokeWidth="2"
+          />
+          <circle
+            cx="24"
+            cy="24"
+            r={ringRadius}
+            fill="none"
+            stroke="#ed403b"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeDasharray={ringCircumference}
+            strokeDashoffset={ringOffset}
+            className="transition-[stroke-dashoffset] duration-150 ease-out group-hover:stroke-white"
+          />
+        </svg>
+
+        <svg
+          aria-hidden="true"
+          className="relative z-10 w-4 h-4 transition-transform duration-200 group-hover:-translate-y-0.5"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          viewBox="0 0 24 24"
+        >
+          <path
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            d="M12 19V5m-6 6 6-6 6 6"
+          />
+        </svg>
+      </button>
+    </>
+  );
+}
