@@ -3,8 +3,7 @@ name: CI/CD Deployment
 on:
   push:
     branches:
-      # - main
-      # - dev
+      - main
 
 jobs:
   deploy:
@@ -25,7 +24,7 @@ jobs:
 
       - name: Set deployment variables
         run: |
-            echo "IMAGE_NAME=blossombeauty/blossom-beauty:frontend" >> $GITHUB_ENV
+            echo "IMAGE_NAME=birajportfolio/portfolio:frontend" >> $GITHUB_ENV
             echo "SERVICE=frontend-dev" >> $GITHUB_ENV
 
       - name: Build and Push Docker Image
