@@ -43,7 +43,7 @@ jobs:
           key: ${{ secrets.SERVER_SSH_KEY }}
           port: 22
           script: |
-            cd /opt/blossom-beauty/frontend
+            cd /opt/portfolio
 
             docker compose pull $SERVICE
 
