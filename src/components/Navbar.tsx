@@ -178,28 +178,48 @@ export function Navbar() {
         </div>
       </div>
 
-      {/* Mobile Dropdown */}
-      {mobileOpen && (
-        <div className="md:hidden border-t border-[#e8e6e3] bg-white px-6 py-6 space-y-4">
-          {NAV_LINKS.map((item) => {
-            const isActive = activeSection === item.id;
-            return (
-              <a
-                key={item.href}
-                href={item.href}
-                onClick={() => handleNavClick(item.id)}
-                className={`inline-block text-sm uppercase tracking-[0.16em] transition-colors ${
-                  isActive
-                    ? "text-[#ed403b] font-semibold border-b-2 border-[#ed403b] pb-1"
-                    : "font-medium text-[#2b2b2b] hover:text-[#ed403b]"
-                }`}
-              >
-                {item.label}
-              </a>
-            );
-          })}
+      {/* Animated Mobile Dropdown (mobile only — md:hidden) */}
+      <div
+        aria-hidden={!mobileOpen}
+        className={`md:hidden grid transition-[grid-template-rows,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+          mobileOpen
+            ? "grid-rows-[1fr] opacity-100 border-t border-[#e8e6e3]"
+            : "grid-rows-[0fr] opacity-0 pointer-events-none border-t border-transparent"
+        }`}
+      >
+        <div className="overflow-hidden bg-white">
+          <nav
+            aria-label="Mobile navigation"
+            className="flex flex-col gap-3.5 px-6 py-5"
+          >
+            {NAV_LINKS.map((item, idx) => {
+              const isActive = activeSection === item.id;
+              return (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  tabIndex={mobileOpen ? 0 : -1}
+                  onClick={() => handleNavClick(item.id)}
+                  style={{
+                    transitionDelay: mobileOpen ? `${idx * 45}ms` : "0ms",
+                  }}
+                  className={`w-fit py-1 text-sm uppercase tracking-[0.16em] transition-all duration-300 ease-out ${
+                    mobileOpen
+                      ? "opacity-100 translate-y-0"
+                      : "opacity-0 -translate-y-2"
+                  } ${
+                    isActive
+                      ? "text-[#ed403b] font-semibold border-b-2 border-[#ed403b]"
+                      : "font-medium text-[#2b2b2b] hover:text-[#ed403b]"
+                  }`}
+                >
+                  {item.label}
+                </a>
+              );
+            })}
+          </nav>
         </div>
-      )}
+      </div>
       </header>
 
       {/* Floating Scroll-to-Top Button (appears when scrolled down) */}

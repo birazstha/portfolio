@@ -72,22 +72,22 @@ export function Hero() {
         </div>
 
         {/* Center Portrait + Floating Left/Right/Bottom Anchors */}
-        <div className="relative flex-1 flex flex-col items-center justify-end mt-2 lg:mt-0">
+        <div className="relative flex-1 flex flex-col items-center justify-start sm:justify-end mt-0 sm:mt-2 lg:mt-0">
           {/* Viewport-Fitted Cutout Color Portrait flush to bottom edge */}
-          <div className="animate-hero-portrait relative z-20 flex justify-center items-end w-full pointer-events-none -mt-14 sm:-mt-22 lg:mt-0 lg:absolute lg:inset-x-0 lg:bottom-0 lg:h-[calc(100%+clamp(96px,13.8svh,172px))]">
+          <div className="animate-hero-portrait relative z-20 flex justify-center items-end w-full pointer-events-none -mt-12 sm:-mt-22 lg:mt-0 lg:absolute lg:inset-x-0 lg:bottom-0 lg:h-[calc(100%+clamp(96px,13.8svh,172px))]">
             <Image
               src="/images/biraj-portrait.png"
               alt="Biraj Shrestha — Full-Stack & Backend Software Engineer"
               width={692}
               height={832}
               priority
-              className="w-[340px] sm:w-[440px] md:w-[500px] lg:h-full lg:w-auto lg:max-w-[54vw] object-contain object-bottom contrast-[1.02] select-none block"
+              className="w-[116%] max-w-[440px] shrink-0 sm:w-[440px] sm:max-w-none md:w-[500px] lg:h-full lg:w-auto lg:max-w-[54vw] object-contain object-bottom contrast-[1.02] select-none block"
             />
           </div>
 
           {/* Left Floating Availability Pill with gentle vertical float */}
           <div
-            className="animate-hero-up relative z-30 mt-5 lg:mt-0 lg:absolute lg:left-0 lg:top-[30%] xl:top-[32%]"
+            className="animate-hero-up relative z-30 mt-3 sm:mt-5 lg:mt-0 lg:absolute lg:left-0 lg:top-[30%] xl:top-[32%]"
             style={{ animationDelay: "200ms" }}
           >
             <div className="animate-float-slow inline-flex items-center gap-3 rounded-full bg-white pl-4 pr-5 py-2.5 shadow-[0_8px_24px_rgba(0,0,0,0.06)] border border-[#e8e6e3] transition-shadow hover:shadow-[0_12px_30px_rgba(0,0,0,0.1)]">
