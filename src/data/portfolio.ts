@@ -167,7 +167,7 @@ export const PROJECTS: ProjectItem[] = [
     image: "/images/projects/blossoms-hd.jpg",
     imageAlt: "Blossoms Beauty & Nails logo",
     logoPadding: "px-2 py-0.5",
-    previewImage: "/images/projects/preview-blossoms.png",
+    previewImage: "/images/projects/preview-blossoms-dev.png",
     previewAlt: "Blossoms Beauty & Nails UK live booking website preview",
   },
   {
