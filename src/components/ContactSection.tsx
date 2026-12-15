@@ -45,7 +45,13 @@ export function ContactSection() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ name, email, message, website, elapsedMs }),
       });
-      const data = (await res.json()) as { message?: string; error?: string };
+
+      let data: { message?: string; error?: string } = {};
+      try {
+        data = (await res.json()) as { message?: string; error?: string };
+      } catch {
+        // Non-JSON response (e.g. reverse proxy timeout)
+      }
 
       if (!res.ok) {
         setStatus("error");

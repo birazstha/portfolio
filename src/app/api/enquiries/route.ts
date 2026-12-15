@@ -151,13 +151,17 @@ export async function POST(request: Request) {
 
   const receiverEmail =
     process.env.CONTACT_RECEIVER_EMAIL?.trim() || DEFAULT_RECEIVER_EMAIL;
+  const resendApiKey = process.env.RESEND_API_KEY?.trim() ?? "";
+  const resendFromEmail =
+    process.env.RESEND_FROM_EMAIL?.trim() ||
+    "Portfolio Contact <onboarding@resend.dev>";
   const gmailUser = process.env.GMAIL_USER?.trim() || receiverEmail;
   const gmailAppPassword =
     process.env.GMAIL_APP_PASSWORD?.replace(/\s+/g, "") ?? "";
 
-  if (!gmailAppPassword) {
+  if (!resendApiKey && !gmailAppPassword) {
     console.error(
-      "Contact form error: GMAIL_APP_PASSWORD environment variable is not set.",
+      "Contact form error: neither RESEND_API_KEY nor GMAIL_APP_PASSWORD is set.",
     );
     return NextResponse.json(
       {
@@ -169,37 +173,17 @@ export async function POST(request: Request) {
 
   const safeName = sanitizeHeaderValue(name);
   const safeEmail = sanitizeHeaderValue(email);
-
-  try {
-    const transporter = nodemailer.createTransport({
-      service: "gmail",
-      auth: {
-        user: gmailUser,
-        pass: gmailAppPassword,
-      },
-    });
-
-    await transporter.sendMail({
-      from: {
-        name: `${safeName} (Portfolio Contact)`,
-        address: gmailUser,
-      },
-      to: receiverEmail,
-      replyTo: {
-        name: safeName,
-        address: safeEmail,
-      },
-      subject: `Portfolio Enquiry from ${safeName}`,
-      text: [
-        "You received a new message from your portfolio contact form.",
-        "",
-        `Name: ${safeName}`,
-        `Email: ${safeEmail}`,
-        "",
-        "Message:",
-        message,
-      ].join("\n"),
-      html: `
+  const subject = `Portfolio Enquiry from ${safeName}`;
+  const textBody = [
+    "You received a new message from your portfolio contact form.",
+    "",
+    `Name: ${safeName}`,
+    `Email: ${safeEmail}`,
+    "",
+    "Message:",
+    message,
+  ].join("\n");
+  const htmlBody = `
         <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; max-width: 600px; margin: 0 auto; color: #171717; line-height: 1.6;">
           <p style="font-size: 12px; text-transform: uppercase; letter-spacing: 0.16em; color: #ed403b; margin: 0 0 8px;">
             Portfolio Enquiry
@@ -224,8 +208,60 @@ export async function POST(request: Request) {
             Hit reply to respond directly to ${escapeHtml(safeName)} (${escapeHtml(safeEmail)}).
           </p>
         </div>
-      `,
-    });
+      `;
+
+  try {
+    if (resendApiKey) {
+      const resendRes = await fetch("https://api.resend.com/emails", {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${resendApiKey}`,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          from: resendFromEmail,
+          to: [receiverEmail],
+          reply_to: safeEmail,
+          subject,
+          text: textBody,
+          html: htmlBody,
+        }),
+        signal: AbortSignal.timeout(12_000),
+      });
+
+      if (!resendRes.ok) {
+        const errText = await resendRes.text();
+        throw new Error(
+          `Resend API error (${resendRes.status}): ${errText.slice(0, 300)}`,
+        );
+      }
+    } else {
+      const transporter = nodemailer.createTransport({
+        service: "gmail",
+        auth: {
+          user: gmailUser,
+          pass: gmailAppPassword,
+        },
+        connectionTimeout: 10_000,
+        greetingTimeout: 10_000,
+        socketTimeout: 15_000,
+      });
+
+      await transporter.sendMail({
+        from: {
+          name: `${safeName} (Portfolio Contact)`,
+          address: gmailUser,
+        },
+        to: receiverEmail,
+        replyTo: {
+          name: safeName,
+          address: safeEmail,
+        },
+        subject,
+        text: textBody,
+        html: htmlBody,
+      });
+    }
 
     recordGlobalEmailSent();
     recordSubmission(email, message);
