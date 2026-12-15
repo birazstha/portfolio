@@ -22,7 +22,9 @@ export interface ProjectItem {
   impact: string;
   image?: string;
   imageAlt?: string;
-  imagePadding?: string;
+  logoPadding?: string;
+  previewImage?: string;
+  previewAlt?: string;
 }
 
 export interface TestimonialItem {
@@ -98,22 +100,25 @@ export const PROJECTS: ProjectItem[] = [
     slug: "kothakhali",
     title: "Kothakhali Rental Solutions",
     categoryLabel: "Founder & Product",
-    year: "2025 — 2026",
-    highlight: "Bilingual EN/NP · PostGIS",
+    year: "2025 — Present",
+    highlight: "In Development · PostGIS",
     liveUrl: "https://kothakhali.com",
     displayUrl: "kothakhali.com",
     role: "Founder & Full-Stack Engineer",
     stack: ["React.js", "Node.js", "PostgreSQL", "PostGIS"],
     summary:
-      "A bilingual location-based property rental marketplace tackling digital trust in Nepal’s urban room rental market, backed by MSc Computing dissertation research.",
+      "An ongoing location-based room rental platform bridging room owners and seekers while tackling digital trust in Nepal’s urban rental market, backed by MSc Computing dissertation research.",
     challenge:
-      "Urban renters rely on fragmented social groups with unverified listings and zero spatial clarity, while landlords struggle to qualify genuine tenants.",
+      "Urban room seekers rely on fragmented social groups with unverified listings and zero spatial clarity, while room owners struggle to connect with genuine tenants.",
     solution:
-      "Designed a PostGIS-powered geospatial search architecture, structured listing verification signals, and ran tenant/landlord pre-launch validation surveys.",
+      "Designing and building a PostGIS-powered geospatial search architecture and structured verification signals to bridge room owners directly with seekers, informed by pre-launch validation surveys.",
     impact:
-      "Registered Kothakhali Rental Solutions Pvt. Ltd. and validated product-market fit alongside postgraduate research at University College Birmingham.",
+      "Currently in active development — registered Kothakhali Rental Solutions Pvt. Ltd. and validated product-market fit alongside postgraduate research at University College Birmingham.",
     image: "/images/projects/kothakhali.png",
     imageAlt: "Kothakhali Rental Solutions logo",
+    logoPadding: "px-2.5 py-2",
+    previewImage: "/images/projects/preview-kothakhali.png",
+    previewAlt: "Kothakhali Rental Solutions live website preview",
   },
   {
     num: "02",
@@ -121,44 +126,49 @@ export const PROJECTS: ProjectItem[] = [
     title: "Glamlab Nepal (Fabulash)",
     categoryLabel: "eCommerce & Custom CMS",
     year: "Freelance",
-    highlight: "Full Lifecycle Delivery",
+    highlight: "Backend · eCommerce · CMS",
     liveUrl: "https://glamlab.com.np",
     displayUrl: "glamlab.com.np",
-    role: "Solo Full-Stack Developer",
+    role: "Lead Full-Stack & Backend Developer",
     stack: ["Laravel", "Vue / JS", "MySQL", "Custom CMS"],
     summary:
       "Complete beauty eCommerce platform for lash & nail extensions with a bespoke admin CMS enabling non-technical staff to manage catalogues, stock, and orders.",
     challenge:
       "Needed to replace manual DM orders with a polished online shopping experience without relying on developers for daily inventory updates.",
     solution:
-      "Owned every phase from requirements and UI collaboration to full shopping journey, custom CMS admin dashboard, testing, deployment, and client handover.",
+      "Collaborated with a UI designer and an HTML/CSS developer, then owned all remaining engineering — transforming static markup into a full Laravel & MySQL eCommerce platform with interactive shopping flows, custom CMS admin dashboard, testing, deployment, and client handover.",
     impact:
       "Successfully launched Glamlab Nepal online, streamlining order processing and directly helping grow brand reach and online sales.",
     image: "/images/projects/fabulash.png",
     imageAlt: "Fabulash by Nikita — Glamlab Nepal logo",
+    logoPadding: "px-2.5 py-1.5",
+    previewImage: "/images/projects/preview-glamlab.png",
+    previewAlt: "Glamlab Nepal (Fabulash) live eCommerce storefront preview",
   },
   {
     num: "03",
     slug: "blossoms",
     title: "Blossoms Beauty & Nails",
-    categoryLabel: "UK Salon & Wellness Website",
+    categoryLabel: "UK Salon Booking & CMS",
     year: "UK Client",
-    highlight: "UK Production Launch",
-    liveUrl: "https://blossomsbeauty.co.uk/",
-    displayUrl: "blossomsbeauty.co.uk",
+    highlight: "Booking · CMS · Payments",
+    liveUrl: "https://dev.blossomsbeauty.co.uk/",
+    displayUrl: "dev.blossomsbeauty.co.uk",
     role: "Full-Stack Developer",
-    stack: ["Web Development", "Responsive UI", "SEO", "CMS"],
+    stack: ["Online Booking", "Custom CMS", "Payments", "Responsive UI", "SEO"],
     summary:
-      "Refined digital storefront for a UK beauty & holistic wellness salon in Stoke-on-Trent, showcasing facial therapies, manicures, lashes, and curated treatment packages.",
+      "Complete booking and business platform for a UK beauty & holistic wellness salon in Stoke-on-Trent — enabling customers to book appointments and pay online while the client manages bookings through a custom CMS.",
     challenge:
-      "Needed an inviting, mobile-first online presence that reflects the salon’s refined aesthetic while making treatment menus, packages, and enquiries effortless for local UK clients.",
+      "Needed an inviting, mobile-first salon platform that reflects the brand’s refined aesthetic while replacing manual appointment scheduling and streamlining customer payments.",
     solution:
-      "Designed and launched a responsive, fast-loading website structured around clear treatment categories (holistic & facial therapies, nails, eyes & lashes, and packages) with clean local SEO.",
+      "Built and launched a full-stack salon platform featuring online appointment booking, integrated payment collection, and a dedicated CMS dashboard for managing appointments, treatments, and packages alongside clean local SEO.",
     impact:
-      "Established a polished UK digital storefront elevating brand credibility and simplifying client discovery across Newcastle-under-Lyme and Stoke-on-Trent.",
+      "Delivered a complete UK production platform automating appointment bookings, online payments, and day-to-day salon management across Newcastle-under-Lyme and Stoke-on-Trent.",
     image: "/images/projects/blossoms-hd.jpg",
     imageAlt: "Blossoms Beauty & Nails logo",
-    imagePadding: "p-3 sm:p-4",
+    logoPadding: "px-2 py-0.5",
+    previewImage: "/images/projects/preview-blossoms.png",
+    previewAlt: "Blossoms Beauty & Nails UK live booking website preview",
   },
   {
     num: "04",
@@ -181,6 +191,7 @@ export const PROJECTS: ProjectItem[] = [
       "Eliminated manual office bottlenecks and gave management instant operational and financial clarity across daily operations.",
     image: "/images/projects/skds.jpg",
     imageAlt: "Surya Kiran Driving School logo",
+    logoPadding: "px-2 py-1",
   },
   {
     num: "05",
@@ -203,7 +214,7 @@ export const PROJECTS: ProjectItem[] = [
       "Replaced manual paper books with real-time financial visibility—helping the studio track profitability, customer balances, and daily billing effortlessly.",
     image: "/images/projects/rajphoto.jpg",
     imageAlt: "Raj Photo Pasal logo",
-    imagePadding: "p-3 sm:p-4",
+    logoPadding: "px-2 py-0.5",
   },
 ];
 

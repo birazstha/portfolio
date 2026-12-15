@@ -84,19 +84,19 @@ export function TestimonialsSection() {
   return (
     <section
       id="testimonials"
-      className="scroll-mt-20 bg-[#faf9f8] border-t border-[#e8e6e3] py-20 sm:py-24 overflow-hidden"
+      className="relative scroll-mt-20 bg-[#faf9f8]/72 dark:bg-[#0e0e10]/72 border-t border-[#e8e6e3] dark:border-[#232325] py-20 sm:py-24 overflow-hidden"
     >
       <div className="max-w-[1260px] mx-auto px-4 sm:px-8 lg:px-12">
         {/* Centered Header */}
         <Reveal>
           <div className="text-center max-w-2xl mx-auto space-y-3.5 mb-8 sm:mb-10">
-            <span className="inline-block px-3.5 py-1 rounded-full text-xs font-medium tracking-wide bg-[#fff1f0] text-[#ed403b] border border-[#fbd5d3]">
+            <span className="inline-block px-3.5 py-1 rounded-full text-xs font-medium tracking-wide bg-[#fff1f0] dark:bg-[#2a1515] text-[#ed403b] border border-[#fbd5d3] dark:border-[#552220]">
               Testimonials
             </span>
-            <h2 className="font-serif text-4xl sm:text-5xl font-normal tracking-[-0.02em] text-[#0e0e0e]">
+            <h2 className="font-serif text-4xl sm:text-5xl font-normal tracking-[-0.02em] text-[#0e0e0e] dark:text-[#f4f3f0]">
               Trusted by Clients &amp; <em className="italic">Founders</em>
             </h2>
-            <p className="text-sm sm:text-base text-[#6b6b6b] font-light leading-relaxed">
+            <p className="text-sm sm:text-base text-[#6b6b6b] dark:text-[#9e9b95] font-light leading-relaxed">
               Hear directly from the founders and business owners I&rsquo;ve
               partnered with to ship reliable digital products.
             </p>
@@ -119,7 +119,7 @@ export function TestimonialsSection() {
             type="button"
             onClick={goPrev}
             aria-label="Previous testimonial"
-            className="hidden sm:flex absolute left-0 lg:left-1 top-1/2 -translate-y-1/2 z-30 w-11 h-11 rounded-full bg-white border border-[#eae7e2] shadow-[0_6px_20px_rgba(14,14,14,0.06)] items-center justify-center text-[#1c1c1c] hover:border-[#ed403b] hover:text-[#ed403b] hover:scale-105 transition-all cursor-pointer"
+            className="hidden sm:flex absolute left-0 lg:left-1 top-1/2 -translate-y-1/2 z-30 w-11 h-11 rounded-full bg-white dark:bg-[#18181b] border border-[#eae7e2] dark:border-[#2a2a2e] shadow-[0_6px_20px_rgba(14,14,14,0.06)] dark:shadow-[0_6px_20px_rgba(0,0,0,0.45)] items-center justify-center text-[#1c1c1c] dark:text-[#f4f3f0] hover:border-[#ed403b] hover:text-[#ed403b] hover:scale-105 transition-all cursor-pointer"
           >
             <svg
               aria-hidden="true"
@@ -142,7 +142,7 @@ export function TestimonialsSection() {
             type="button"
             onClick={goNext}
             aria-label="Next testimonial"
-            className="hidden sm:flex absolute right-0 lg:right-1 top-1/2 -translate-y-1/2 z-30 w-11 h-11 rounded-full bg-white border border-[#eae7e2] shadow-[0_6px_20px_rgba(14,14,14,0.06)] items-center justify-center text-[#1c1c1c] hover:border-[#ed403b] hover:text-[#ed403b] hover:scale-105 transition-all cursor-pointer"
+            className="hidden sm:flex absolute right-0 lg:right-1 top-1/2 -translate-y-1/2 z-30 w-11 h-11 rounded-full bg-white dark:bg-[#18181b] border border-[#eae7e2] dark:border-[#2a2a2e] shadow-[0_6px_20px_rgba(14,14,14,0.06)] dark:shadow-[0_6px_20px_rgba(0,0,0,0.45)] items-center justify-center text-[#1c1c1c] dark:text-[#f4f3f0] hover:border-[#ed403b] hover:text-[#ed403b] hover:scale-105 transition-all cursor-pointer"
           >
             <svg
               aria-hidden="true"
@@ -187,11 +187,11 @@ export function TestimonialsSection() {
                         if (slideIdx === virtualIndex - 1) goPrev();
                         if (slideIdx === virtualIndex + 1) goNext();
                       }}
-                      className={`w-full min-w-0 min-h-[380px] sm:h-[410px] p-7 sm:p-8 flex flex-col justify-between bg-white rounded-2xl border transition-[transform,opacity,box-shadow,border-color] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                      className={`w-full min-w-0 min-h-[380px] sm:h-[410px] p-7 sm:p-8 flex flex-col justify-between bg-white dark:bg-[#161619] rounded-2xl border transition-[transform,opacity,box-shadow,border-color] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                         isCenter
-                          ? "z-20 scale-100 lg:scale-[1.04] opacity-100 border-[#eceae6] shadow-[0_22px_55px_rgba(14,14,14,0.09)]"
+                          ? "z-20 scale-100 lg:scale-[1.04] opacity-100 border-[#eceae6] dark:border-[#2c2c31] shadow-[0_22px_55px_rgba(14,14,14,0.09)] dark:shadow-[0_22px_55px_rgba(0,0,0,0.5)]"
                           : isSide
-                            ? "z-10 scale-[0.9] opacity-70 hover:opacity-90 border-[#f0eeea] shadow-[0_8px_24px_rgba(14,14,14,0.035)] cursor-pointer"
+                            ? "z-10 scale-[0.9] opacity-70 hover:opacity-90 border-[#f0eeea] dark:border-[#232327] shadow-[0_8px_24px_rgba(14,14,14,0.035)] dark:shadow-[0_8px_24px_rgba(0,0,0,0.3)] cursor-pointer"
                             : "z-0 scale-[0.84] opacity-0 pointer-events-none border-transparent"
                       }`}
                     >
@@ -208,18 +208,18 @@ export function TestimonialsSection() {
                           >
                             <path d="M0 16.5C0 7.4 5.8 1.8 14.2 0l1.4 3.4C10.5 5 8.1 8.5 7.7 13H15v15H0V16.5zm21 0C21 7.4 26.8 1.8 35.2 0l1.4 3.4C31.5 5 29.1 8.5 28.7 13H36v15H21V16.5z" />
                           </svg>
-                          <span className="font-mono text-[10px] uppercase tracking-[0.15em] text-[#8a8680] truncate">
+                          <span className="font-mono text-[10px] uppercase tracking-[0.15em] text-[#8a8680] dark:text-[#8f8c86] truncate">
                             {item.project}
                           </span>
                         </div>
 
-                        <p className="text-[14.5px] sm:text-[15px] leading-[1.75] text-[#333333] font-normal">
+                        <p className="text-[14.5px] sm:text-[15px] leading-[1.75] text-[#333333] dark:text-[#d4d1cb] font-normal">
                           {item.quote}
                         </p>
                       </div>
 
-                      <div className="flex items-center gap-4 mt-6 pt-5 border-t border-[#f0eeea]">
-                        <div className="w-16 h-16 sm:w-[68px] sm:h-[68px] rounded-full overflow-hidden shrink-0 border border-[#e5e2dc] ring-2 ring-[#f6f5f2] bg-[#f8f7f5] shadow-sm">
+                      <div className="flex items-center gap-4 mt-6 pt-5 border-t border-[#f0eeea] dark:border-[#26262a]">
+                        <div className="w-16 h-16 sm:w-[68px] sm:h-[68px] rounded-full overflow-hidden shrink-0 border border-[#e5e2dc] dark:border-[#2e2e34] ring-2 ring-[#f6f5f2] dark:ring-[#1f1f24] bg-[#f8f7f5] dark:bg-[#1e1e22] shadow-sm">
                           <Image
                             src={item.avatar}
                             alt={`${item.author} — ${item.role}`}
@@ -229,10 +229,10 @@ export function TestimonialsSection() {
                           />
                         </div>
                         <div className="min-w-0">
-                          <h3 className="font-serif text-lg sm:text-[19px] font-semibold text-[#0e0e0e] leading-snug truncate">
+                          <h3 className="font-serif text-lg sm:text-[19px] font-semibold text-[#0e0e0e] dark:text-[#f4f3f0] leading-snug truncate">
                             {item.author}
                           </h3>
-                          <p className="text-xs sm:text-[13px] text-[#6b6b6b] mt-0.5 leading-snug">
+                          <p className="text-xs sm:text-[13px] text-[#6b6b6b] dark:text-[#9e9b95] mt-0.5 leading-snug">
                             {item.role}
                           </p>
                         </div>
@@ -250,7 +250,7 @@ export function TestimonialsSection() {
               type="button"
               onClick={goPrev}
               aria-label="Previous testimonial"
-              className="sm:hidden w-9 h-9 rounded-full bg-white border border-[#e5e2dc] flex items-center justify-center text-[#1c1c1c] active:scale-95"
+              className="sm:hidden w-9 h-9 rounded-full bg-white dark:bg-[#18181b] border border-[#e5e2dc] dark:border-[#2a2a2e] flex items-center justify-center text-[#1c1c1c] dark:text-[#f4f3f0] active:scale-95"
             >
               <svg
                 aria-hidden="true"
@@ -286,7 +286,7 @@ export function TestimonialsSection() {
                     className={`h-2.5 rounded-full transition-all duration-300 cursor-pointer ${
                       isActive
                         ? "w-7 bg-[#ed403b]"
-                        : "w-2.5 bg-[#d6d3ce] hover:bg-[#aba69f]"
+                        : "w-2.5 bg-[#d6d3ce] dark:bg-[#34343a] hover:bg-[#aba69f] dark:hover:bg-[#52525b]"
                     }`}
                   />
                 );
@@ -297,7 +297,7 @@ export function TestimonialsSection() {
               type="button"
               onClick={goNext}
               aria-label="Next testimonial"
-              className="sm:hidden w-9 h-9 rounded-full bg-white border border-[#e5e2dc] flex items-center justify-center text-[#1c1c1c] active:scale-95"
+              className="sm:hidden w-9 h-9 rounded-full bg-white dark:bg-[#18181b] border border-[#e5e2dc] dark:border-[#2a2a2e] flex items-center justify-center text-[#1c1c1c] dark:text-[#f4f3f0] active:scale-95"
             >
               <svg
                 aria-hidden="true"

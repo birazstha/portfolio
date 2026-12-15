@@ -47,8 +47,13 @@ export function Hero() {
   return (
     <section
       id="top"
-      className="relative w-full bg-white min-h-[calc(100svh-81px)] lg:h-[calc(100svh-81px)] lg:min-h-[600px] lg:max-h-[1080px] flex flex-col overflow-hidden pt-6 sm:pt-8 lg:pt-[clamp(18px,3svh,40px)]"
+      className="relative w-full bg-transparent min-h-[calc(100svh-81px)] lg:h-[calc(100svh-81px)] lg:min-h-[600px] lg:max-h-[1080px] flex flex-col overflow-hidden pt-6 sm:pt-8 lg:pt-[clamp(18px,3svh,40px)]"
     >
+      {/* Subtle ambient night rim-glow behind portrait in dark mode */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 opacity-0 dark:opacity-100 transition-opacity duration-500 bg-[radial-gradient(ellipse_55%_48%_at_50%_62%,rgba(237,64,59,0.12),transparent_72%)]"
+      />
       {/* Main Centered Full-Viewport Container */}
       <div className="relative z-10 w-full max-w-[1520px] mx-auto px-6 sm:px-10 lg:px-10 xl:px-14 2xl:px-20 flex-1 flex flex-col">
         {/* Giant Stacked Center Display Headline (behind top of portrait) */}
@@ -57,13 +62,13 @@ export function Hero() {
           style={{ animationDelay: "80ms" }}
         >
           <h1 className="flex flex-col items-center">
-            <span className="font-sans font-medium text-[#141414] text-[42px] sm:text-[62px] lg:text-[clamp(56px,7.8svh,94px)] leading-[1.03] tracking-[-0.035em]">
+            <span className="font-sans font-medium text-[#141414] dark:text-[#f4f3f0] text-[42px] sm:text-[62px] lg:text-[clamp(56px,7.8svh,94px)] leading-[1.03] tracking-[-0.035em]">
               Hi I&rsquo;m {PROFILE.shortName}
             </span>
             <span className="relative block h-[64px] sm:h-[94px] lg:h-[clamp(96px,13.6svh,164px)] w-full overflow-hidden mt-1">
               <span
                 key={HERO_ROLES[roleIndex]}
-                className="animate-role-in block font-[family-name:var(--font-hero-serif)] italic font-light text-[#111111] text-[52px] sm:text-[82px] lg:text-[clamp(84px,12.2svh,146px)] leading-[0.95] tracking-[-0.02em] sm:whitespace-nowrap"
+                className="animate-role-in block font-[family-name:var(--font-hero-serif)] italic font-light text-[#111111] dark:text-white text-[52px] sm:text-[82px] lg:text-[clamp(84px,12.2svh,146px)] leading-[0.95] tracking-[-0.02em] sm:whitespace-nowrap"
               >
                 {HERO_ROLES[roleIndex]}
               </span>
@@ -90,9 +95,9 @@ export function Hero() {
             className="animate-hero-up relative z-30 mt-3 sm:mt-5 lg:mt-0 lg:absolute lg:left-0 lg:top-[30%] xl:top-[32%]"
             style={{ animationDelay: "200ms" }}
           >
-            <div className="animate-float-slow inline-flex items-center gap-3 rounded-full bg-white pl-4 pr-5 py-2.5 shadow-[0_8px_24px_rgba(0,0,0,0.06)] border border-[#e8e6e3] transition-shadow hover:shadow-[0_12px_30px_rgba(0,0,0,0.1)]">
+            <div className="animate-float-slow inline-flex items-center gap-3 rounded-full bg-white dark:bg-[#161619] pl-4 pr-5 py-2.5 shadow-[0_8px_24px_rgba(0,0,0,0.06)] dark:shadow-[0_10px_28px_rgba(0,0,0,0.45)] border border-[#e8e6e3] dark:border-[#2a2a2e] transition-shadow hover:shadow-[0_12px_30px_rgba(0,0,0,0.1)] dark:hover:shadow-[0_14px_34px_rgba(0,0,0,0.6)]">
               <span className="availability-dot w-2.5 h-2.5 rounded-full bg-[#ed403b] shrink-0" />
-              <span className="text-[13px] sm:text-sm font-medium tracking-[-0.01em] text-[#1c1c1c]">
+              <span className="text-[13px] sm:text-sm font-medium tracking-[-0.01em] text-[#1c1c1c] dark:text-[#eceae6]">
                 Available for new opportunities
               </span>
             </div>
@@ -103,7 +108,7 @@ export function Hero() {
             className="animate-hero-up relative z-30 mt-4 lg:mt-0 lg:absolute lg:right-0 lg:top-[30%] xl:top-[32%] max-w-[300px] lg:max-w-[250px] xl:max-w-[285px] text-center lg:text-left"
             style={{ animationDelay: "240ms" }}
           >
-            <p className="text-[14px] sm:text-[15px] leading-[1.55] font-normal tracking-[-0.01em] text-[#1a1a1a]">
+            <p className="text-[14px] sm:text-[15px] leading-[1.55] font-normal tracking-[-0.01em] text-[#1a1a1a] dark:text-[#d4d1cb]">
               passionate about engineering scalable web platforms that connect
               users with real value.
             </p>
@@ -122,7 +127,7 @@ export function Hero() {
                   <span
                     key={item.id}
                     title={`${item.author} — ${item.role}`}
-                    className="relative inline-block w-11 h-11 sm:w-12 sm:h-12 rounded-full overflow-hidden ring-2 ring-white bg-[#f3f2ef] shadow-sm transition-transform duration-300 group-hover:translate-x-1"
+                    className="relative inline-block w-11 h-11 sm:w-12 sm:h-12 rounded-full overflow-hidden ring-2 ring-white dark:ring-[#0b0b0c] bg-[#f3f2ef] dark:bg-[#1c1c1f] shadow-sm transition-transform duration-300 group-hover:translate-x-1"
                     style={{ transitionDelay: `${index * 45}ms` }}
                   >
                     <Image
@@ -135,9 +140,9 @@ export function Hero() {
                   </span>
                 ))}
               </div>
-              <p className="text-[11px] sm:text-xs leading-[1.45] text-[#555555] max-w-[155px] 2xl:max-w-[175px]">
+              <p className="text-[11px] sm:text-xs leading-[1.45] text-[#555555] dark:text-[#9e9b95] max-w-[155px] 2xl:max-w-[175px]">
                 Trusted across{" "}
-                <strong className="font-semibold text-[#111111]">
+                <strong className="font-semibold text-[#111111] dark:text-[#f4f3f0]">
                   13+ shipped products
                 </strong>{" "}
                 for UK &amp; international clients.
@@ -157,7 +162,7 @@ export function Hero() {
                 style={{
                   transform: `translate3d(${ctaOffset.x}px, ${ctaOffset.y}px, 0)`,
                 }}
-                className="btn-sheen group inline-flex items-center justify-center gap-2.5 rounded-full bg-[#161616] text-white px-7 sm:px-8 py-3.5 sm:py-4 text-[13px] sm:text-sm font-medium tracking-[-0.01em] shadow-[0_12px_28px_rgba(0,0,0,0.16)] hover:bg-[#ed403b] hover:shadow-[0_16px_34px_rgba(237,64,59,0.28)] transition-[background-color,box-shadow,transform] duration-300 ease-out"
+                className="btn-sheen group inline-flex items-center justify-center gap-2.5 rounded-full bg-[#161616] dark:bg-[#f4f3f0] text-white dark:text-[#0e0e0e] px-7 sm:px-8 py-3.5 sm:py-4 text-[13px] sm:text-sm font-medium tracking-[-0.01em] shadow-[0_12px_28px_rgba(0,0,0,0.16)] dark:shadow-[0_12px_28px_rgba(0,0,0,0.45)] hover:bg-[#ed403b] dark:hover:bg-[#ed403b] hover:text-white dark:hover:text-white hover:shadow-[0_16px_34px_rgba(237,64,59,0.28)] transition-[background-color,box-shadow,transform,color] duration-300 ease-out"
               >
                 <span className="relative w-4 h-4 overflow-hidden inline-flex items-center justify-center">
                   <svg

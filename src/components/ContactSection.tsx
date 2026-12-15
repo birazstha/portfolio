@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { PROFILE } from "@/data/portfolio";
 import { Reveal } from "./Reveal";
 
@@ -10,9 +10,15 @@ export function ContactSection() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
+  const [website, setWebsite] = useState("");
   const [status, setStatus] = useState<FormStatus>("idle");
   const [feedback, setFeedback] = useState("");
   const [copied, setCopied] = useState(false);
+  const formStartedAtRef = useRef<number>(0);
+
+  useEffect(() => {
+    formStartedAtRef.current = Date.now();
+  }, []);
 
   async function handleCopyEmail() {
     try {
@@ -30,10 +36,14 @@ export function ContactSection() {
     setFeedback("");
 
     try {
+      const elapsedMs = formStartedAtRef.current
+        ? Date.now() - formStartedAtRef.current
+        : 0;
+
       const res = await fetch("/api/enquiries", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, email, message }),
+        body: JSON.stringify({ name, email, message, website, elapsedMs }),
       });
       const data = (await res.json()) as { message?: string; error?: string };
 
@@ -45,11 +55,13 @@ export function ContactSection() {
 
       setStatus("success");
       setFeedback(
-        data.message ?? "Thank you — your message has been received.",
+        data.message ?? "Thank you — your message has been sent.",
       );
       setName("");
       setEmail("");
       setMessage("");
+      setWebsite("");
+      formStartedAtRef.current = Date.now();
     } catch {
       setStatus("error");
       setFeedback("Network error. Please email me directly instead.");
@@ -59,7 +71,7 @@ export function ContactSection() {
   return (
     <section
       id="contact"
-      className="scroll-mt-20 bg-[#0e0e0e] text-white py-24 sm:py-32"
+      className="relative scroll-mt-20 bg-[#0e0e0e]/88 dark:bg-[#080809]/85 dark:border-t dark:border-[#232325] text-white py-24 sm:py-32"
     >
       <div className="max-w-[1160px] mx-auto px-6 sm:px-12">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 items-start">
@@ -112,7 +124,24 @@ export function ContactSection() {
 
           {/* Right Minimal Underline Form */}
           <Reveal delay={130} className="lg:col-span-6 lg:pt-8">
-            <form onSubmit={handleSubmit} className="space-y-8">
+            <form onSubmit={handleSubmit} className="space-y-8 relative">
+              {/* Honeypot field — visually hidden from humans, traps automated spam bots */}
+              <div
+                aria-hidden="true"
+                className="absolute -left-[9999px] h-0 w-0 overflow-hidden opacity-0 pointer-events-none"
+              >
+                <label htmlFor="contact-website">Website</label>
+                <input
+                  id="contact-website"
+                  name="website"
+                  type="text"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  value={website}
+                  onChange={(e) => setWebsite(e.target.value)}
+                />
+              </div>
+
               <div>
                 <label
                   htmlFor="contact-name"
@@ -125,6 +154,7 @@ export function ContactSection() {
                   name="name"
                   type="text"
                   required
+                  maxLength={120}
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="Alex Morgan"
@@ -144,6 +174,7 @@ export function ContactSection() {
                   name="email"
                   type="email"
                   required
+                  maxLength={254}
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="alex@company.co.uk"
@@ -163,6 +194,7 @@ export function ContactSection() {
                   name="message"
                   rows={3}
                   required
+                  maxLength={5000}
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
                   placeholder="Tell me what you're building or hiring for..."

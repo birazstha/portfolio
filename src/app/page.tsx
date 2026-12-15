@@ -1,4 +1,5 @@
 import { Navbar } from "@/components/Navbar";
+import { InteractiveField } from "@/components/InteractiveField";
 import { Hero } from "@/components/Hero";
 import { PortfolioSection } from "@/components/PortfolioSection";
 import { AboutSection } from "@/components/AboutSection";
@@ -28,6 +29,7 @@ export default function HomePage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
       />
+      <InteractiveField />
       <Navbar />
       <main>
         <Hero />

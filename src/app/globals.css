@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
 :root {
   --background: #ffffff;
@@ -10,6 +11,18 @@
   --muted: #6b6b6b;
   --hairline: #e8e6e3;
   --paper: #f8f7f5;
+}
+
+.dark {
+  --background: #0b0b0c;
+  --foreground: #f4f3f0;
+  --brand-red: #ed403b;
+  --brand-red-dark: #d12f2a;
+  --brand-red-tint: #2a1515;
+  --ink-soft: #d6d4cf;
+  --muted: #9e9b95;
+  --hairline: #232325;
+  --paper: #121214;
 }
 
 @theme inline {
@@ -33,6 +46,18 @@ body {
   background-color: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans);
+}
+
+/* Smooth day/night color sweep only when toggling theme (leaving toggle slide transitions untouched) */
+.theme-transitioning,
+.theme-transitioning *:not([data-theme-toggle]):not([data-theme-toggle] *),
+.theme-transitioning *:not([data-theme-toggle]):not([data-theme-toggle] *)::before,
+.theme-transitioning *:not([data-theme-toggle]):not([data-theme-toggle] *)::after {
+  transition:
+    background-color 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1) !important;
 }
 
 /* Signature editorial underline reveal + active state */
@@ -102,6 +127,15 @@ body {
     opacity: 1 !important;
     animation: none !important;
     transform: none !important;
+    transition: none !important;
+  }
+  [data-theme-toggle],
+  [data-theme-toggle] *,
+  .theme-transitioning,
+  .theme-transitioning *,
+  .theme-transitioning *::before,
+  .theme-transitioning *::after {
+    animation: none !important;
     transition: none !important;
   }
 }
