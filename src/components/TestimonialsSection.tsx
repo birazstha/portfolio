@@ -1,63 +1,73 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { CSSProperties } from "react";
 import Image from "next/image";
-import { TESTIMONIALS } from "@/data/portfolio";
+import { DEFAULT_TESTIMONIALS } from "@/data/portfolio";
+import type { TestimonialItem } from "@/types/cms";
 import { Reveal } from "./Reveal";
 
-const TOTAL = TESTIMONIALS.length;
-// 3x cloned list enables seamless infinite sliding in both directions
-const SLIDES = [...TESTIMONIALS, ...TESTIMONIALS, ...TESTIMONIALS];
 const AUTOPLAY_MS = 4200;
 
-export function TestimonialsSection() {
-  const [virtualIndex, setVirtualIndex] = useState(TOTAL);
+export function TestimonialsSection({
+  testimonials = DEFAULT_TESTIMONIALS,
+}: {
+  testimonials?: TestimonialItem[];
+}) {
+  const total = testimonials.length;
+  const slides = useMemo(
+    () =>
+      total > 0 ? [...testimonials, ...testimonials, ...testimonials] : [],
+    [testimonials, total],
+  );
+  const [virtualIndex, setVirtualIndex] = useState(total);
   const [animate, setAnimate] = useState(true);
   const [paused, setPaused] = useState(false);
   const isSnapping = useRef(false);
 
-  const activeRealIndex = ((virtualIndex % TOTAL) + TOTAL) % TOTAL;
+  const safeVirtualIndex =
+    total > 0 ? Math.min(Math.max(virtualIndex, 0), total * 3 - 1) : 0;
+  const activeRealIndex =
+    total > 0 ? ((safeVirtualIndex % total) + total) % total : 0;
 
   const goNext = useCallback(() => {
-    if (isSnapping.current) return;
+    if (total <= 1 || isSnapping.current) return;
     setAnimate(true);
-    setVirtualIndex((prev) =>
-      prev >= TOTAL * 3 - 2 ? TOTAL : prev + 1,
-    );
-  }, []);
+    setVirtualIndex((prev) => (prev >= total * 3 - 2 ? total : prev + 1));
+  }, [total]);
 
   const goPrev = useCallback(() => {
-    if (isSnapping.current) return;
+    if (total <= 1 || isSnapping.current) return;
     setAnimate(true);
-    setVirtualIndex((prev) => (prev <= 1 ? TOTAL * 2 - 1 : prev - 1));
-  }, []);
+    setVirtualIndex((prev) => (prev <= 1 ? total * 2 - 1 : prev - 1));
+  }, [total]);
 
   const goToRealIndex = useCallback(
     (targetReal: number) => {
-      if (isSnapping.current) return;
+      if (total <= 1 || isSnapping.current) return;
       const diff = targetReal - activeRealIndex;
       if (diff === 0) return;
 
       // Choose shortest circular step
       let step = diff;
-      if (step > TOTAL / 2) step -= TOTAL;
-      if (step < -TOTAL / 2) step += TOTAL;
+      if (step > total / 2) step -= total;
+      if (step < -total / 2) step += total;
 
       setAnimate(true);
       setVirtualIndex((prev) => prev + step);
     },
-    [activeRealIndex],
+    [activeRealIndex, total],
   );
 
   // Silently re-center into the middle clone band after boundary transitions
   function handleTransitionEnd(e: React.TransitionEvent<HTMLDivElement>) {
+    if (total <= 1) return;
     if (e.target !== e.currentTarget || e.propertyName !== "transform") return;
 
-    if (virtualIndex >= TOTAL * 2 || virtualIndex < TOTAL) {
+    if (safeVirtualIndex >= total * 2 || safeVirtualIndex < total) {
       isSnapping.current = true;
       setAnimate(false);
-      setVirtualIndex(TOTAL + activeRealIndex);
+      setVirtualIndex(total + activeRealIndex);
       requestAnimationFrame(() => {
         requestAnimationFrame(() => {
           setAnimate(true);
@@ -69,7 +79,7 @@ export function TestimonialsSection() {
 
   // Automatic sliding (pauses on hover/focus and respects reduced motion)
   useEffect(() => {
-    if (paused) return;
+    if (paused || total <= 1) return;
     if (
       typeof window !== "undefined" &&
       window.matchMedia("(prefers-reduced-motion: reduce)").matches
@@ -79,7 +89,11 @@ export function TestimonialsSection() {
 
     const timer = window.setInterval(goNext, AUTOPLAY_MS);
     return () => window.clearInterval(timer);
-  }, [paused, goNext]);
+  }, [paused, goNext, total]);
+
+  if (total === 0) {
+    return null;
+  }
 
   return (
     <section
@@ -164,18 +178,18 @@ export function TestimonialsSection() {
           <div className="overflow-hidden py-6 sm:py-8">
             <div
               onTransitionEnd={handleTransitionEnd}
-              style={{ "--v-index": virtualIndex } as CSSProperties}
+              style={{ "--v-index": safeVirtualIndex } as CSSProperties}
               className={`testimonial-track flex items-stretch ${
                 animate
                   ? "transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]"
                   : ""
               }`}
             >
-              {SLIDES.map((item, slideIdx) => {
-                const isCenter = slideIdx === virtualIndex;
+              {slides.map((item, slideIdx) => {
+                const isCenter = slideIdx === safeVirtualIndex;
                 const isSide =
-                  slideIdx === virtualIndex - 1 ||
-                  slideIdx === virtualIndex + 1;
+                  slideIdx === safeVirtualIndex - 1 ||
+                  slideIdx === safeVirtualIndex + 1;
 
                 return (
                   <div
@@ -184,8 +198,8 @@ export function TestimonialsSection() {
                   >
                     <article
                       onClick={() => {
-                        if (slideIdx === virtualIndex - 1) goPrev();
-                        if (slideIdx === virtualIndex + 1) goNext();
+                        if (slideIdx === safeVirtualIndex - 1) goPrev();
+                        if (slideIdx === safeVirtualIndex + 1) goNext();
                       }}
                       className={`w-full min-w-0 min-h-[380px] sm:h-[410px] p-7 sm:p-8 flex flex-col justify-between bg-white dark:bg-[#161619] rounded-2xl border transition-[transform,opacity,box-shadow,border-color] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                         isCenter
@@ -219,14 +233,30 @@ export function TestimonialsSection() {
                       </div>
 
                       <div className="flex items-center gap-4 mt-6 pt-5 border-t border-[#f0eeea] dark:border-[#26262a]">
-                        <div className="w-16 h-16 sm:w-[68px] sm:h-[68px] rounded-full overflow-hidden shrink-0 border border-[#e5e2dc] dark:border-[#2e2e34] ring-2 ring-[#f6f5f2] dark:ring-[#1f1f24] bg-[#f8f7f5] dark:bg-[#1e1e22] shadow-sm">
-                          <Image
-                            src={item.avatar}
-                            alt={`${item.author} — ${item.role}`}
-                            width={144}
-                            height={144}
-                            className="w-full h-full object-cover object-top"
-                          />
+                        <div
+                          className="w-16 h-16 sm:w-[68px] sm:h-[68px] rounded-full overflow-hidden shrink-0 border border-[#e5e2dc] dark:border-[#2e2e34] ring-2 ring-[#f6f5f2] dark:ring-[#1f1f24] bg-[#f8f7f5] dark:bg-[#1e1e22] shadow-sm flex items-center justify-center"
+                          style={{
+                            backgroundColor: item.avatar
+                              ? undefined
+                              : item.avatarBg,
+                          }}
+                        >
+                          {item.avatar ? (
+                            <Image
+                              src={item.avatar}
+                              alt={`${item.author} — ${item.role}`}
+                              width={144}
+                              height={144}
+                              unoptimized={item.avatar.startsWith(
+                                "/api/uploads/",
+                              )}
+                              className="w-full h-full object-cover object-top"
+                            />
+                          ) : (
+                            <span className="font-mono text-base font-semibold text-white">
+                              {item.initials}
+                            </span>
+                          )}
                         </div>
                         <div className="min-w-0">
                           <h3 className="font-serif text-lg sm:text-[19px] font-semibold text-[#0e0e0e] dark:text-[#f4f3f0] leading-snug truncate">
@@ -273,7 +303,7 @@ export function TestimonialsSection() {
               role="tablist"
               aria-label="Select testimonial"
             >
-              {TESTIMONIALS.map((item, idx) => {
+              {testimonials.map((item, idx) => {
                 const isActive = idx === activeRealIndex;
                 return (
                   <button

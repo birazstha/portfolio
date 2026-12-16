@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { PROJECTS, type ProjectItem } from "@/data/portfolio";
+import { DEFAULT_PROJECTS, type ProjectItem } from "@/data/portfolio";
 import { ProjectMockup } from "./ProjectMockup";
 import { Reveal } from "./Reveal";
 
@@ -50,6 +50,7 @@ function ProjectPreviewFrame({
               fill
               quality={95}
               sizes={sizes}
+              unoptimized={project.previewImage.startsWith("/api/uploads/")}
               className="object-cover object-top"
             />
             <div
@@ -89,6 +90,7 @@ function ProjectPreviewFrame({
                 fill
                 quality={95}
                 sizes="124px"
+                unoptimized={project.image.startsWith("/api/uploads/")}
                 className="object-contain"
               />
             </div>
@@ -99,7 +101,11 @@ function ProjectPreviewFrame({
   );
 }
 
-export function PortfolioSection() {
+export function PortfolioSection({
+  projects = DEFAULT_PROJECTS,
+}: {
+  projects?: ProjectItem[];
+}) {
   const [activeProject, setActiveProject] = useState<ProjectItem | null>(null);
   const [isOpen, setIsOpen] = useState(false);
   const [contentSlideDir, setContentSlideDir] = useState<"left" | "right" | null>(
@@ -136,17 +142,17 @@ export function PortfolioSection() {
 
   const stepProject = useCallback(
     (delta: 1 | -1) => {
-      if (!activeProject) return;
-      const idx = PROJECTS.findIndex((p) => p.slug === activeProject.slug);
+      if (!activeProject || projects.length === 0) return;
+      const idx = projects.findIndex((p) => p.slug === activeProject.slug);
       if (idx === -1) return;
-      const nextIdx = (idx + delta + PROJECTS.length) % PROJECTS.length;
+      const nextIdx = (idx + delta + projects.length) % projects.length;
       setContentSlideDir(delta === 1 ? "left" : "right");
-      setActiveProject(PROJECTS[nextIdx]);
+      setActiveProject(projects[nextIdx]);
       if (panelRef.current) {
         panelRef.current.scrollTo({ top: 0, behavior: "smooth" });
       }
     },
-    [activeProject],
+    [activeProject, projects],
   );
 
   useEffect(() => {
@@ -206,7 +212,7 @@ export function PortfolioSection() {
 
         {/* 2-Column Editorial Image + Name + Description Gallery */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-16">
-          {PROJECTS.map((project, idx) => (
+          {projects.map((project, idx) => (
             <Reveal
               key={project.slug}
               delay={(idx % 2) * 110}

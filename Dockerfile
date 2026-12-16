@@ -31,6 +31,8 @@ COPY --from=builder /app/public ./public
 COPY --from=builder /app/node_modules ./node_modules
 COPY --from=builder /app/next.config.* ./
 
+RUN mkdir -p /app/storage/uploads
+
 EXPOSE 3000
 
 CMD ["npm", "start"]

@@ -1,45 +1,10 @@
-export type ProjectSlug =
-  | "kothakhali"
-  | "glamlab"
-  | "blossoms"
-  | "erps"
-  | "rajphoto";
+import type { ProjectItem, SiteProfile, TestimonialItem } from "@/types/cms";
 
-export interface ProjectItem {
-  num: string;
-  slug: ProjectSlug;
-  title: string;
-  categoryLabel: string;
-  year: string;
-  highlight: string;
-  liveUrl?: string;
-  displayUrl: string;
-  role: string;
-  stack: string[];
-  summary: string;
-  challenge: string;
-  solution: string;
-  impact: string;
-  image?: string;
-  imageAlt?: string;
-  logoPadding?: string;
-  previewImage?: string;
-  previewAlt?: string;
-}
+export type { ProjectItem, SiteProfile, TestimonialItem };
 
-export interface TestimonialItem {
-  id: string;
-  project: string;
-  author: string;
-  role: string;
-  quote: string;
-  initials: string;
-  avatar: string;
-  avatarBg: string;
-  avatarAccent: string;
-}
+export type ProjectSlug = string;
 
-export const PROFILE = {
+export const DEFAULT_PROFILE: SiteProfile = {
   name: "Biraj Shrestha",
   shortName: "Biraj",
   role: "Full-Stack & Backend Engineer",
@@ -48,12 +13,32 @@ export const PROFILE = {
   email: "birajshrestha51@gmail.com",
   phone: "(+44) 7771 772026",
   domain: "birajshrestha.co.uk",
+  portraitUrl: "/images/biraj-portrait.png",
   cvUrl: "/cv/Biraj_Shrestha_CV.pdf",
   cvFilename: "Biraj_Shrestha_CV.pdf",
   socials: {
     github: "https://github.com/birazstha",
     linkedin: "https://linkedin.com/in/birazstha",
   },
+  availabilityText: "Available for new opportunities",
+  isAvailable: true,
+  heroRoles: [
+    "Software Engineer",
+    "Full-Stack Developer",
+    "Backend Architect",
+    "Product Builder",
+  ],
+  heroBio:
+    "passionate about engineering scalable web platforms that connect users with real value.",
+  heroTrustHighlight: "13+ shipped products",
+  heroTrustSuffix: "for UK & international clients.",
+  aboutQuotePrefix: "“Good engineering feels",
+  aboutQuoteEmphasis: "effortless",
+  aboutQuoteSuffix: "on the surface and unbreakable underneath.”",
+  aboutParagraphs: [
+    "Based in Birmingham, UK, I specialize in owning web products end-to-end — translating client requirements into clean relational schemas, resilient REST APIs, custom CMS workflows, and fast frontends.",
+    "My commercial work spans custom beauty eCommerce platforms, Japanese consumer products at Ekbana Solutions, and high-traffic national government systems at Endeavour Nepal. Alongside my MSc Computing degree at University College Birmingham, I founded Kothakhali — an ongoing property rental platform bridging room owners and seekers, powered by PostgreSQL & PostGIS.",
+  ],
   stats: [
     { prefix: "", value: "3", suffix: "+", label: "Years Commercial" },
     { prefix: "", value: "13", suffix: "+", label: "Shipped Products" },
@@ -92,10 +77,11 @@ export const PROFILE = {
       ],
     },
   ],
-} as const;
+};
 
-export const PROJECTS: ProjectItem[] = [
+export const DEFAULT_PROJECTS: ProjectItem[] = [
   {
+    sortOrder: 1,
     num: "01",
     slug: "kothakhali",
     title: "Kothakhali Rental Solutions",
@@ -119,8 +105,10 @@ export const PROJECTS: ProjectItem[] = [
     logoPadding: "px-2.5 py-2",
     previewImage: "/images/projects/preview-kothakhali.png",
     previewAlt: "Kothakhali Rental Solutions live website preview",
+    published: true,
   },
   {
+    sortOrder: 2,
     num: "02",
     slug: "glamlab",
     title: "Glamlab Nepal (Fabulash)",
@@ -144,8 +132,10 @@ export const PROJECTS: ProjectItem[] = [
     logoPadding: "px-2.5 py-1.5",
     previewImage: "/images/projects/preview-glamlab.png",
     previewAlt: "Glamlab Nepal (Fabulash) live eCommerce storefront preview",
+    published: true,
   },
   {
+    sortOrder: 3,
     num: "03",
     slug: "blossoms",
     title: "Blossoms Beauty & Nails",
@@ -169,8 +159,10 @@ export const PROJECTS: ProjectItem[] = [
     logoPadding: "px-2 py-0.5",
     previewImage: "/images/projects/preview-blossoms-dev.png",
     previewAlt: "Blossoms Beauty & Nails UK live booking website preview",
+    published: true,
   },
   {
+    sortOrder: 4,
     num: "04",
     slug: "erps",
     title: "Surya Kiran Driving School",
@@ -192,8 +184,10 @@ export const PROJECTS: ProjectItem[] = [
     image: "/images/projects/skds.jpg",
     imageAlt: "Surya Kiran Driving School logo",
     logoPadding: "px-2 py-1",
+    published: true,
   },
   {
+    sortOrder: 5,
     num: "05",
     slug: "rajphoto",
     title: "Raj Photo Pasal",
@@ -215,12 +209,14 @@ export const PROJECTS: ProjectItem[] = [
     image: "/images/projects/rajphoto.jpg",
     imageAlt: "Raj Photo Pasal logo",
     logoPadding: "px-2 py-0.5",
+    published: true,
   },
 ];
 
-export const TESTIMONIALS: TestimonialItem[] = [
+export const DEFAULT_TESTIMONIALS: TestimonialItem[] = [
   {
     id: "t1",
+    sortOrder: 1,
     project: "Glamlab Nepal (Fabulash)",
     author: "Siddhanta Gurung",
     role: "Co-Founder, Fabulash",
@@ -230,9 +226,11 @@ export const TESTIMONIALS: TestimonialItem[] = [
     avatar: "/images/testimonials/siddhanta-gurung.jpg",
     avatarBg: "#0e0e0e",
     avatarAccent: "#ed403b",
+    published: true,
   },
   {
     id: "t2",
+    sortOrder: 2,
     project: "Raj Photo Pasal",
     author: "Raj Shrestha",
     role: "Proprietor, Raj Photo Pasal",
@@ -242,9 +240,11 @@ export const TESTIMONIALS: TestimonialItem[] = [
     avatar: "/images/testimonials/raj-shrestha.jpg",
     avatarBg: "#ed403b",
     avatarAccent: "#0e0e0e",
+    published: true,
   },
   {
     id: "t3",
+    sortOrder: 3,
     project: "Surya Kiran Driving School",
     author: "Bhojraj Shrestha",
     role: "Proprietor, SKDS",
@@ -254,9 +254,11 @@ export const TESTIMONIALS: TestimonialItem[] = [
     avatar: "/images/testimonials/bhojraj-shrestha.jpg",
     avatarBg: "#262626",
     avatarAccent: "#ed403b",
+    published: true,
   },
   {
     id: "t4",
+    sortOrder: 4,
     project: "Blossoms Beauty & Nails",
     author: "Sabina Shrestha",
     role: "Founder, Blossoms Beauty & Nails",
@@ -266,5 +268,11 @@ export const TESTIMONIALS: TestimonialItem[] = [
     avatar: "/images/testimonials/sabina-shrestha.jpg",
     avatarBg: "#171717",
     avatarAccent: "#ed403b",
+    published: true,
   },
 ];
+
+// Legacy aliases kept for backwards compatibility
+export const PROFILE = DEFAULT_PROFILE;
+export const PROJECTS = DEFAULT_PROJECTS;
+export const TESTIMONIALS = DEFAULT_TESTIMONIALS;

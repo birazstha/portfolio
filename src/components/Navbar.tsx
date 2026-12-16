@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { PROFILE } from "@/data/portfolio";
+import { DEFAULT_PROFILE } from "@/data/portfolio";
+import type { SiteProfile } from "@/types/cms";
 import { ThemeToggle } from "./ThemeToggle";
 
 const NAV_LINKS = [
@@ -16,7 +17,7 @@ type SectionId = (typeof NAV_LINKS)[number]["id"] | "";
 const TOP_THRESHOLD = 100;
 const SCROLL_DELTA = 10;
 
-export function Navbar() {
+export function Navbar({ profile = DEFAULT_PROFILE }: { profile?: SiteProfile }) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [activeSection, setActiveSection] = useState<SectionId>("");
   const [isPastTop, setIsPastTop] = useState(false);
@@ -171,7 +172,7 @@ export function Navbar() {
           className="flex items-baseline gap-0.5 text-lg tracking-tight text-[#0e0e0e] dark:text-[#f4f3f0]"
         >
           <span className="font-serif text-3xl font-normal leading-none">
-            {PROFILE.shortName}
+            {profile.shortName}
           </span>
           <span className="text-[#ed403b] font-serif text-3xl leading-none">
             .
@@ -206,8 +207,8 @@ export function Navbar() {
           <ThemeToggle variant="pill" />
 
           <a
-            href={PROFILE.cvUrl}
-            download={PROFILE.cvFilename}
+            href={profile.cvUrl}
+            download={profile.cvFilename}
             className="px-5 py-2.5 rounded-full bg-[#0e0e0e] dark:bg-[#f4f3f0] text-white dark:text-[#0e0e0e] text-xs tracking-[0.1em] uppercase font-medium hover:bg-[#ed403b] dark:hover:bg-[#ed403b] dark:hover:text-white transition-colors"
           >
             Resume ↓

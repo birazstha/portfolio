@@ -1,6 +1,4 @@
-import type { ProjectSlug } from "@/data/portfolio";
-
-export function ProjectMockup({ slug }: { slug: ProjectSlug }) {
+export function ProjectMockup({ slug }: { slug: string }) {
   switch (slug) {
     case "erps":
       return (
@@ -349,11 +347,19 @@ export function ProjectMockup({ slug }: { slug: ProjectSlug }) {
     case "kothakhali":
     case "glamlab":
     case "blossoms":
+    default:
       return (
         <div
           aria-hidden="true"
-          className="w-full h-full bg-[#f5f3ef] dark:bg-[#141418]"
-        />
+          className="w-full h-full bg-[#f5f3ef] dark:bg-[#141418] flex items-center justify-center p-6"
+        >
+          <div className="text-center space-y-1.5 opacity-60">
+            <span className="inline-block w-2 h-2 rounded-full bg-[#ed403b]" />
+            <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#6b6b6b] dark:text-[#9e9b95]">
+              Preview
+            </p>
+          </div>
+        </div>
       );
   }
 }

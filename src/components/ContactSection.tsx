@@ -1,12 +1,17 @@
 "use client";
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { PROFILE } from "@/data/portfolio";
+import { DEFAULT_PROFILE } from "@/data/portfolio";
+import type { SiteProfile } from "@/types/cms";
 import { Reveal } from "./Reveal";
 
 type FormStatus = "idle" | "submitting" | "success" | "error";
 
-export function ContactSection() {
+export function ContactSection({
+  profile = DEFAULT_PROFILE,
+}: {
+  profile?: SiteProfile;
+}) {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
@@ -22,11 +27,11 @@ export function ContactSection() {
 
   async function handleCopyEmail() {
     try {
-      await navigator.clipboard.writeText(PROFILE.email);
+      await navigator.clipboard.writeText(profile.email);
       setCopied(true);
       setTimeout(() => setCopied(false), 2200);
     } catch {
-      window.location.href = `mailto:${PROFILE.email}`;
+      window.location.href = `mailto:${profile.email}`;
     }
   }
 
@@ -103,7 +108,7 @@ export function ContactSection() {
                   onClick={handleCopyEmail}
                   className="font-serif text-2xl sm:text-3xl text-white hover:text-[#ed403b] transition-colors text-left cursor-pointer"
                 >
-                  {PROFILE.email}
+                  {profile.email}
                 </button>
               </div>
               <div className="flex flex-wrap gap-10 pt-2 text-sm text-white/70">
@@ -111,17 +116,17 @@ export function ContactSection() {
                   <p className="text-xs uppercase tracking-[0.16em] text-white/45 mb-1">
                     Location
                   </p>
-                  <p>{PROFILE.location}</p>
+                  <p>{profile.location}</p>
                 </div>
                 <div>
                   <p className="text-xs uppercase tracking-[0.16em] text-white/45 mb-1">
                     Phone
                   </p>
                   <a
-                    href="tel:+447771772026"
+                    href={`tel:${profile.phone.replace(/[^+\d]/g, "")}`}
                     className="hover:text-white transition-colors"
                   >
-                    {PROFILE.phone}
+                    {profile.phone}
                   </a>
                 </div>
               </div>
@@ -238,11 +243,11 @@ export function ContactSection() {
         {/* Minimal Footer */}
         <footer className="mt-24 pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/45">
           <p>
-            © 2026 {PROFILE.name} · {PROFILE.domain}
+            © 2026 {profile.name} · {profile.domain}
           </p>
           <div className="flex items-center gap-8 uppercase tracking-[0.15em]">
             <a
-              href={PROFILE.socials.github}
+              href={profile.socials.github}
               target="_blank"
               rel="noopener noreferrer"
               className="hover:text-white transition-colors"
@@ -250,7 +255,7 @@ export function ContactSection() {
               GitHub
             </a>
             <a
-              href={PROFILE.socials.linkedin}
+              href={profile.socials.linkedin}
               target="_blank"
               rel="noopener noreferrer"
               className="hover:text-white transition-colors"
@@ -258,8 +263,8 @@ export function ContactSection() {
               LinkedIn
             </a>
             <a
-              href={PROFILE.cvUrl}
-              download={PROFILE.cvFilename}
+              href={profile.cvUrl}
+              download={profile.cvFilename}
               className="hover:text-[#ed403b] transition-colors"
             >
               Resume

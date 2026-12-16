@@ -2,34 +2,38 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { PROFILE, TESTIMONIALS } from "@/data/portfolio";
+import { DEFAULT_PROFILE, DEFAULT_TESTIMONIALS } from "@/data/portfolio";
+import type { SiteProfile, TestimonialItem } from "@/types/cms";
 
-const TRUST_AVATARS = TESTIMONIALS;
-
-const HERO_ROLES = [
-  "Software Engineer",
-  "Full-Stack Developer",
-  "Backend Architect",
-  "Product Builder",
-] as const;
-
-export function Hero() {
+export function Hero({
+  profile = DEFAULT_PROFILE,
+  testimonials = DEFAULT_TESTIMONIALS,
+}: {
+  profile?: SiteProfile;
+  testimonials?: TestimonialItem[];
+}) {
+  const heroRoles =
+    profile.heroRoles.length > 0 ? profile.heroRoles : [profile.role];
+  const trustAvatars = testimonials.slice(0, 5);
   const [roleIndex, setRoleIndex] = useState(0);
   const ctaRef = useRef<HTMLAnchorElement>(null);
   const [ctaOffset, setCtaOffset] = useState({ x: 0, y: 0 });
 
   useEffect(() => {
+    if (heroRoles.length <= 1) return;
     const prefersReduced =
       typeof window !== "undefined" &&
       window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (prefersReduced) return;
 
     const timer = window.setInterval(() => {
-      setRoleIndex((prev) => (prev + 1) % HERO_ROLES.length);
+      setRoleIndex((prev) => (prev + 1) % heroRoles.length);
     }, 3200);
 
     return () => window.clearInterval(timer);
-  }, []);
+  }, [heroRoles.length]);
+
+  const currentRole = heroRoles[roleIndex % heroRoles.length] ?? profile.role;
 
   function handleCtaMove(e: React.MouseEvent<HTMLAnchorElement>) {
     const el = ctaRef.current;
@@ -63,14 +67,14 @@ export function Hero() {
         >
           <h1 className="flex flex-col items-center">
             <span className="font-sans font-medium text-[#141414] dark:text-[#f4f3f0] text-[42px] sm:text-[62px] lg:text-[clamp(56px,7.8svh,94px)] leading-[1.03] tracking-[-0.035em]">
-              Hi I&rsquo;m {PROFILE.shortName}
+              Hi I&rsquo;m {profile.shortName}
             </span>
             <span className="relative block h-[64px] sm:h-[94px] lg:h-[clamp(96px,13.6svh,164px)] w-full overflow-hidden mt-1">
               <span
-                key={HERO_ROLES[roleIndex]}
+                key={currentRole}
                 className="animate-role-in block font-[family-name:var(--font-hero-serif)] italic font-light text-[#111111] dark:text-white text-[52px] sm:text-[82px] lg:text-[clamp(84px,12.2svh,146px)] leading-[0.95] tracking-[-0.02em] sm:whitespace-nowrap"
               >
-                {HERO_ROLES[roleIndex]}
+                {currentRole}
               </span>
             </span>
           </h1>
@@ -81,27 +85,30 @@ export function Hero() {
           {/* Viewport-Fitted Cutout Color Portrait flush to bottom edge */}
           <div className="animate-hero-portrait relative z-20 flex justify-center items-end w-full pointer-events-none -mt-12 sm:-mt-22 lg:mt-0 lg:absolute lg:inset-x-0 lg:bottom-0 lg:h-[calc(100%+clamp(96px,13.8svh,172px))]">
             <Image
-              src="/images/biraj-portrait.png"
-              alt="Biraj Shrestha — Full-Stack & Backend Software Engineer"
+              src={profile.portraitUrl || "/images/biraj-portrait.png"}
+              alt={`${profile.name} — ${profile.role}`}
               width={692}
               height={832}
               priority
+              unoptimized={(profile.portraitUrl || "").startsWith("/api/uploads/")}
               className="w-[116%] max-w-[440px] shrink-0 sm:w-[440px] sm:max-w-none md:w-[500px] lg:h-full lg:w-auto lg:max-w-[54vw] object-contain object-bottom contrast-[1.02] select-none block"
             />
           </div>
 
           {/* Left Floating Availability Pill with gentle vertical float */}
-          <div
-            className="animate-hero-up relative z-30 mt-3 sm:mt-5 lg:mt-0 lg:absolute lg:left-0 lg:top-[30%] xl:top-[32%]"
-            style={{ animationDelay: "200ms" }}
-          >
-            <div className="animate-float-slow inline-flex items-center gap-3 rounded-full bg-white dark:bg-[#161619] pl-4 pr-5 py-2.5 shadow-[0_8px_24px_rgba(0,0,0,0.06)] dark:shadow-[0_10px_28px_rgba(0,0,0,0.45)] border border-[#e8e6e3] dark:border-[#2a2a2e] transition-shadow hover:shadow-[0_12px_30px_rgba(0,0,0,0.1)] dark:hover:shadow-[0_14px_34px_rgba(0,0,0,0.6)]">
-              <span className="availability-dot w-2.5 h-2.5 rounded-full bg-[#ed403b] shrink-0" />
-              <span className="text-[13px] sm:text-sm font-medium tracking-[-0.01em] text-[#1c1c1c] dark:text-[#eceae6]">
-                Available for new opportunities
-              </span>
+          {profile.isAvailable && profile.availabilityText && (
+            <div
+              className="animate-hero-up relative z-30 mt-3 sm:mt-5 lg:mt-0 lg:absolute lg:left-0 lg:top-[30%] xl:top-[32%]"
+              style={{ animationDelay: "200ms" }}
+            >
+              <div className="animate-float-slow inline-flex items-center gap-3 rounded-full bg-white dark:bg-[#161619] pl-4 pr-5 py-2.5 shadow-[0_8px_24px_rgba(0,0,0,0.06)] dark:shadow-[0_10px_28px_rgba(0,0,0,0.45)] border border-[#e8e6e3] dark:border-[#2a2a2e] transition-shadow hover:shadow-[0_12px_30px_rgba(0,0,0,0.1)] dark:hover:shadow-[0_14px_34px_rgba(0,0,0,0.6)]">
+                <span className="availability-dot w-2.5 h-2.5 rounded-full bg-[#ed403b] shrink-0" />
+                <span className="text-[13px] sm:text-sm font-medium tracking-[-0.01em] text-[#1c1c1c] dark:text-[#eceae6]">
+                  {profile.availabilityText}
+                </span>
+              </div>
             </div>
-          </div>
+          )}
 
           {/* Right Floating Concise Bio Blurb */}
           <div
@@ -109,8 +116,7 @@ export function Hero() {
             style={{ animationDelay: "240ms" }}
           >
             <p className="text-[14px] sm:text-[15px] leading-[1.55] font-normal tracking-[-0.01em] text-[#1a1a1a] dark:text-[#d4d1cb]">
-              passionate about engineering scalable web platforms that connect
-              users with real value.
+              {profile.heroBio}
             </p>
           </div>
 
@@ -123,29 +129,39 @@ export function Hero() {
               style={{ animationDelay: "300ms" }}
             >
               <div className="flex items-center -space-x-3.5 shrink-0">
-                {TRUST_AVATARS.map((item, index) => (
+                {trustAvatars.map((item, index) => (
                   <span
                     key={item.id}
                     title={`${item.author} — ${item.role}`}
-                    className="relative inline-block w-11 h-11 sm:w-12 sm:h-12 rounded-full overflow-hidden ring-2 ring-white dark:ring-[#0b0b0c] bg-[#f3f2ef] dark:bg-[#1c1c1f] shadow-sm transition-transform duration-300 group-hover:translate-x-1"
-                    style={{ transitionDelay: `${index * 45}ms` }}
+                    className="relative inline-flex items-center justify-center w-11 h-11 sm:w-12 sm:h-12 rounded-full overflow-hidden ring-2 ring-white dark:ring-[#0b0b0c] bg-[#f3f2ef] dark:bg-[#1c1c1f] shadow-sm transition-transform duration-300 group-hover:translate-x-1"
+                    style={{
+                      transitionDelay: `${index * 45}ms`,
+                      backgroundColor: item.avatar ? undefined : item.avatarBg,
+                    }}
                   >
-                    <Image
-                      src={item.avatar}
-                      alt={`${item.author} — ${item.role}`}
-                      width={96}
-                      height={96}
-                      className="w-full h-full object-cover object-top"
-                    />
+                    {item.avatar ? (
+                      <Image
+                        src={item.avatar}
+                        alt={`${item.author} — ${item.role}`}
+                        width={96}
+                        height={96}
+                        unoptimized={item.avatar.startsWith("/api/uploads/")}
+                        className="w-full h-full object-cover object-top"
+                      />
+                    ) : (
+                      <span className="font-mono text-xs font-semibold text-white">
+                        {item.initials}
+                      </span>
+                    )}
                   </span>
                 ))}
               </div>
               <p className="text-[11px] sm:text-xs leading-[1.45] text-[#555555] dark:text-[#9e9b95] max-w-[155px] 2xl:max-w-[175px]">
                 Trusted across{" "}
                 <strong className="font-semibold text-[#111111] dark:text-[#f4f3f0]">
-                  13+ shipped products
+                  {profile.heroTrustHighlight}
                 </strong>{" "}
-                for UK &amp; international clients.
+                {profile.heroTrustSuffix}
               </p>
             </a>
 

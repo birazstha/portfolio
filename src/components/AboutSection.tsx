@@ -1,7 +1,12 @@
-import { PROFILE } from "@/data/portfolio";
+import { DEFAULT_PROFILE } from "@/data/portfolio";
+import type { SiteProfile } from "@/types/cms";
 import { Reveal } from "./Reveal";
 
-export function AboutSection() {
+export function AboutSection({
+  profile = DEFAULT_PROFILE,
+}: {
+  profile?: SiteProfile;
+}) {
   return (
     <section
       id="about"
@@ -15,9 +20,13 @@ export function AboutSection() {
               02 / About &amp; Craft
             </p>
             <h2 className="font-serif text-4xl sm:text-[42px] leading-[1.18] font-normal text-[#0e0e0e] dark:text-[#f4f3f0]">
-              “Good engineering feels{" "}
-              <em className="italic text-[#ed403b]">effortless</em> on the
-              surface and unbreakable underneath.”
+              {profile.aboutQuotePrefix}{" "}
+              {profile.aboutQuoteEmphasis && (
+                <em className="italic text-[#ed403b]">
+                  {profile.aboutQuoteEmphasis}
+                </em>
+              )}{" "}
+              {profile.aboutQuoteSuffix}
             </h2>
           </Reveal>
 
@@ -25,30 +34,15 @@ export function AboutSection() {
           <div className="lg:col-span-7 space-y-12">
             <Reveal delay={100}>
               <div className="space-y-6 text-base leading-[1.85] text-[#404040] dark:text-[#b8b5ae] font-light">
-                <p>
-                  Based in Birmingham, UK, I specialize in owning web products
-                  end-to-end — translating client requirements into clean
-                  relational schemas, resilient REST APIs, custom CMS workflows,
-                  and fast frontends.
-                </p>
-                <p>
-                  My commercial work spans custom beauty eCommerce
-                  platforms, Japanese consumer products at Ekbana Solutions, and
-                  high-traffic national government systems at Endeavour Nepal.
-                  Alongside my MSc Computing degree at University College
-                  Birmingham, I founded{" "}
-                  <strong className="font-medium text-[#0e0e0e] dark:text-[#f4f3f0]">
-                    Kothakhali
-                  </strong>{" "}
-                  — an ongoing property rental platform bridging room owners and
-                  seekers, powered by PostgreSQL &amp; PostGIS.
-                </p>
+                {profile.aboutParagraphs.map((paragraph, index) => (
+                  <p key={index}>{paragraph}</p>
+                ))}
               </div>
             </Reveal>
 
             {/* Borderless Swiss Stack Columns */}
             <div className="pt-10 border-t border-[#e8e6e3] dark:border-[#26262a] grid grid-cols-1 sm:grid-cols-3 gap-10">
-              {PROFILE.skills.map((category, idx) => (
+              {profile.skills.map((category, idx) => (
                 <Reveal key={category.group} delay={140 + idx * 90} y={18}>
                   <div className="space-y-3">
                     <p className="font-mono text-xs uppercase tracking-[0.18em] text-[#ed403b]">

@@ -1,3 +1,5 @@
+import { Suspense } from "react";
+import { connection } from "next/server";
 import { Navbar } from "@/components/Navbar";
 import { InteractiveField } from "@/components/InteractiveField";
 import { Hero } from "@/components/Hero";
@@ -5,22 +7,24 @@ import { PortfolioSection } from "@/components/PortfolioSection";
 import { AboutSection } from "@/components/AboutSection";
 import { TestimonialsSection } from "@/components/TestimonialsSection";
 import { ContactSection } from "@/components/ContactSection";
-import { PROFILE } from "@/data/portfolio";
+import { getFallbackPortfolioContent, getPortfolioContent } from "@/lib/cms";
+import type { PortfolioContent } from "@/types/cms";
 
-export default function HomePage() {
+function PortfolioShell({ content }: { content: PortfolioContent }) {
+  const { profile, projects, testimonials } = content;
+
   const personJsonLd = {
     "@context": "https://schema.org",
     "@type": "Person",
-    name: PROFILE.name,
-    jobTitle: PROFILE.role,
-    url: `https://${PROFILE.domain}`,
-    email: `mailto:${PROFILE.email}`,
+    name: profile.name,
+    jobTitle: profile.role,
+    url: `https://${profile.domain}`,
+    email: `mailto:${profile.email}`,
     address: {
       "@type": "PostalAddress",
-      addressLocality: "Birmingham",
-      addressCountry: "GB",
+      addressLocality: profile.shortLocation || profile.location,
     },
-    sameAs: [PROFILE.socials.github, PROFILE.socials.linkedin],
+    sameAs: [profile.socials.github, profile.socials.linkedin].filter(Boolean),
   };
 
   return (
@@ -30,14 +34,29 @@ export default function HomePage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
       />
       <InteractiveField />
-      <Navbar />
+      <Navbar profile={profile} />
       <main>
-        <Hero />
-        <PortfolioSection />
-        <AboutSection />
-        <TestimonialsSection />
-        <ContactSection />
+        <Hero profile={profile} testimonials={testimonials} />
+        <PortfolioSection projects={projects} />
+        <AboutSection profile={profile} />
+        <TestimonialsSection testimonials={testimonials} />
+        <ContactSection profile={profile} />
       </main>
     </>
+  );
+}
+
+async function LivePortfolio() {
+  await connection();
+  const content = await getPortfolioContent();
+  return <PortfolioShell content={content} />;
+}
+
+export default function HomePage() {
+  const fallback = getFallbackPortfolioContent();
+  return (
+    <Suspense fallback={<PortfolioShell content={fallback} />}>
+      <LivePortfolio />
+    </Suspense>
   );
 }
